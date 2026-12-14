@@ -270,9 +270,9 @@ paddle_calibrated_value(int paddle_num)
 		trim = g_joystick_trim_amount_x;
 	}
 	val = (val * scale) >> 16;
-	if(g_em_speed_scale != 1.0) {
-		val = (int)((double)val / g_em_speed_scale);
-	}
+	/* NOTE: intentionally NOT scaled by g_em_speed_scale here. The game
+	 * always expects the full 0-255 paddle range; dividing by the speed
+	 * factor shrank the range and made the stick feel dead at non-1x. */
 	val = val + 128 + trim;
 	if(val < 0) {
 		val = 0;

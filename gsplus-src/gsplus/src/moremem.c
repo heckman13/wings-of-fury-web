@@ -1425,19 +1425,9 @@ io_read(word32 loc, dword64 *cyc_ptr)
 		case 0xfc: case 0xfd:
 			return 0;
 		case 0xfe: /* 0xc0fe = patched Wings of Fury joystick X */
-			{
-				int	v = paddle_calibrated_value(0);
-				static int n;
-				if(n++ < 40) printf("JOYVAL x=%d\n", v);
-				return v;
-			}
+			return paddle_calibrated_value(0);
 		case 0xff: /* 0xc0ff = patched Wings of Fury joystick Y */
-			{
-				int	v = paddle_calibrated_value(1);
-				static int n;
-				if(n++ < 40) printf("JOYVAL y=%d\n", v);
-				return v;
-			}
+			return paddle_calibrated_value(1);
 
 		default:
 			printf("loc: %04x bad\n", loc);

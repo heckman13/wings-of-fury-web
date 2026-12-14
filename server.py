@@ -42,6 +42,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
     socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(('127.0.0.1', port), Handler)
+    httpd = socketserver.ThreadingTCPServer(('127.0.0.1', port), Handler)
     print('console-relay server on port', port, flush=True)
     httpd.serve_forever()

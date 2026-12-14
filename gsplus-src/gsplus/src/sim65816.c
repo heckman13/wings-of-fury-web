@@ -261,14 +261,6 @@ get_memory_io(word32 loc, dword64 *dcyc_ptr)
 
 	tmp = loc & 0xfef000;
 	if(tmp == 0xc000 || tmp == 0xe0c000) {
-		if((loc & 0xff) == 0xfe || (loc & 0xff) == 0xff) {
-			static int joy_dbg = 0;
-			if(joy_dbg < 30) {
-				printf("JOYREAD %04x kpc=%06x\n",
-					loc & 0xffff, engine.kpc);
-				joy_dbg++;
-			}
-		}
 		return(io_read(loc & 0xfff, dcyc_ptr));
 	}
 

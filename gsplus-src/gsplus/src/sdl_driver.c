@@ -827,16 +827,6 @@ joystick_update(dword64 dfcyc)
 	 * flip) to match the game's expected up/down direction. */
 	g_paddle_val[1] = SDL_GetGamepadAxis(g_sdl_gamepad,
 						SDL_GAMEPAD_AXIS_LEFTY);
-	{
-		static int	lastx = -99999, lasty = -99999, cnt;
-		if(cnt < 120 && (g_paddle_val[0] != lastx ||
-						g_paddle_val[1] != lasty)) {
-			lastx = g_paddle_val[0];
-			lasty = g_paddle_val[1];
-			cnt++;
-			printf("AXIS x=%d y=%d\n", lastx, lasty);
-		}
-	}
 	joystick_update_buttons();
 	paddle_update_trigger_dcycs(dfcyc);
 }
@@ -1589,7 +1579,6 @@ patch_one(const byte *sig, int slen, const byte *rep, int rlen)
 				if(mems[m][a + i] != sig[i]) { ok = 0; break; }
 			}
 			if(!ok) continue;
-			printf("JOYPATCH %s @%04x\n", m == 0 ? "slow" : "fast", a);
 			for(i = 0; i < rlen; i++) {
 				mems[m][a + i] = rep[i];
 			}
