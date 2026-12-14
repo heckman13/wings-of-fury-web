@@ -49,6 +49,10 @@ The build produces `build-web/gsplus.{html,js,wasm,data}`; copy those into
 `dist/` and run `python server.py 8080`, then open
 `http://127.0.0.1:8080/gsplus.html`.
 
+Any static server works (the files must be served over HTTP — browsers block
+`fetch()` of the `.wasm`/`.data` from `file://`). An nginx example lives in
+`deploy/nginx.conf`; point its `root` at `dist/`.
+
 ## Assets (bring your own)
 
 `web-assets/` must contain **your own** copies of:
