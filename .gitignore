@@ -1,0 +1,27 @@
+# ---- build tools / SDKs (installed by env.ps1, not part of the project) ----
+SDL/
+cmake/
+ninja/
+emsdk/
+tmp/
+
+# ---- build output ----
+build-web/
+dist/
+*.o
+*.a
+*.d
+
+# ---- scratch / logs / archives ----
+*.log
+*.zip
+fetch.js
+hello.c
+hello.html
+hello.js
+hello.wasm
+headless-dom.txt
+
+# ---- copyrighted assets (NOT redistributable) ----
+web-assets/ROM
+web-assets/*.dsk
